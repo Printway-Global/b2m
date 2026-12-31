@@ -1,0 +1,20 @@
+{
+  "shortAssertion": {
+    "flow": {"id": "login", "desc": "Login", "criteria": ["Shows status"], "steps": [{"expect-text": "#status", "text": "A😀"}]},
+    "cases": [
+      {"name": "two Unicode code points", "text": "A😀", "verdict": "fail", "code": 1, "rules": ["L04", "L07"]},
+      {"name": "three Unicode code points", "text": "A😀B", "verdict": "pass", "code": 0, "rules": ["L04"]}
+    ]
+  },
+  "invalidPaths": {
+    "flow": {"id": "login", "desc": "Login", "criteria": ["Shows status"], "route": "/login", "expect_api": ["GET /login"], "steps": [{"expect-visible": "#status"}]},
+    "cases": [
+      {"name": "empty feature map path", "args": ["--files", "flows.json", "--feature-map", ""]},
+      {"name": "unreadable feature map path", "args": ["--files", "flows.json", "--feature-map", "missing.md"]},
+      {"name": "empty file path", "args": ["--files", ""]},
+      {"name": "unreadable file path", "args": ["--files", "missing.json"]},
+      {"name": "empty approval ledger path", "args": ["--repo", "acme/app", "--pr", "7", "--head", "0123456789abcdef0123456789abcdef01234567", "--approved-flows", ""]},
+      {"name": "unreadable approval ledger path", "args": ["--repo", "acme/app", "--pr", "7", "--head", "0123456789abcdef0123456789abcdef01234567", "--approved-flows", "missing.jsonl"]}
+    ]
+  }
+}

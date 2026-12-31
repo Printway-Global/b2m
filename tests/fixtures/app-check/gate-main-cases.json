@@ -1,0 +1,15 @@
+[
+  ["inline BASE YAML", "{base}", "{base}", true, {}, null],
+  ["trailing slash", "{base}/", "{base}", true, {}, null],
+  ["double trailing slash", "{base}//", "{base}/", false, {}, null],
+  ["double interior slash", "{inner}", "{inner}", false, {}, null],
+  ["no reports", "{base}", "{base}", false, {}, "absent"],
+  ["empty report", "{base}", "{base}", false, {}, "empty"],
+  ["wrong blob", "{base}", "{base}", false, {"blob": "9999999999999999999999999999999999999999"}, null],
+  ["approved source without ledger", "{base}", "{base}", false, {"source": "approved"}, null],
+  ["config digest matches", "{base}", "{base}", true, {}, "config"],
+  ["config digest mismatch", "{base}", "{base}", true, {}, "bad-config"],
+  ["symlink digest matches", "{base}", "{base}", true, {}, "symlink"],
+  ["manifest names the symlink path", "{base}", "{base}", true, {}, "symlink-path"],
+  ["two reports sharing one manifest blob", "{base}", "{base}", true, {}, "shared"]
+]

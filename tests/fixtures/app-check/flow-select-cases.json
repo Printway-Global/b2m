@@ -1,0 +1,65 @@
+[
+  {
+    "name": "same",
+    "base": true,
+    "head": "a",
+    "ledger": "{\"repo\": \"acme/app\", \"path\": \"flows/main.yaml\", \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"ticket\": \"FR-0412\"}",
+    "source": "base"
+  },
+  {
+    "name": "removed",
+    "base": true,
+    "head": null,
+    "ledger": "{\"repo\": \"acme/app\", \"path\": \"flows/main.yaml\", \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"ticket\": \"FR-0412\"}",
+    "source": "base"
+  },
+  {
+    "name": "modified approved",
+    "base": true,
+    "head": "b",
+    "ledger": "{\"repo\": \"ACME/APP\", \"path\": \"flows/main.yaml\", \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"ticket\": \"FR-0412\"}",
+    "source": "approved"
+  },
+  {
+    "name": "modified unapproved",
+    "base": true,
+    "head": "b",
+    "ledger": "",
+    "source": "base"
+  },
+  {
+    "name": "added approved",
+    "base": false,
+    "head": "b",
+    "ledger": "{\"repo\": \"acme/app\", \"path\": \"flows/main.yaml\", \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"ticket\": \"FR-0412\"}",
+    "source": "approved"
+  },
+  {
+    "name": "added unapproved",
+    "base": false,
+    "head": "b",
+    "ledger": "",
+    "source": null
+  },
+  {
+    "name": "different repo",
+    "base": false,
+    "head": "b",
+    "ledger": "{\"repo\": \"acme/other\", \"path\": \"flows/main.yaml\", \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"ticket\": \"FR-0412\"}",
+    "source": null
+  },
+  {
+    "name": "different path",
+    "base": false,
+    "head": "b",
+    "ledger": "{\"repo\": \"acme/app\", \"path\": \"flows/other.yaml\", \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"ticket\": \"FR-0412\"}",
+    "source": null
+  },
+  {
+    "name": "different hash",
+    "base": false,
+    "head": "b",
+    "ledger": "{\"repo\": \"acme/app\", \"path\": \"flows/main.yaml\", \"sha256\": \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\", \"ticket\": \"FR-0412\"}",
+    "source": null
+  }
+]

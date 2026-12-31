@@ -1,0 +1,461 @@
+{
+ "about": "Linked-chapter rule shared by spec-review.py, analyze.ts and inventory.ts. `DOC` stands for the document prefix (the test runs it as SRS); the root is DOC.md. Root text is UTF-8 (root_prefix_hex = raw bytes put before it). expect.chapters = linked chapters in link order; expect.refuse = file names the reader must name when it refuses.",
+ "cases": [
+  {
+   "name": "plain link",
+   "root": "# DOC\nSee [API](DOC-api.md).\n",
+   "files": {
+    "DOC-api.md": "# API\n"
+   },
+   "expect": {
+    "chapters": [
+     "DOC-api.md"
+    ]
+   }
+  },
+  {
+   "name": "dot-slash link with anchor",
+   "root": "# DOC\n[API](./DOC-api.md#endpoints)\n",
+   "files": {
+    "DOC-api.md": "# API\n"
+   },
+   "expect": {
+    "chapters": [
+     "DOC-api.md"
+    ]
+   }
+  },
+  {
+   "name": "angle-bracket link",
+   "root": "# DOC\n[API](<DOC-api.md>)\n",
+   "files": {
+    "DOC-api.md": "# API\n"
+   },
+   "expect": {
+    "chapters": [
+     "DOC-api.md"
+    ]
+   }
+  },
+  {
+   "name": "angle-bracket dot-slash link with anchor",
+   "root": "# DOC\n[API](<./DOC-api.md#x>)\n",
+   "files": {
+    "DOC-api.md": "# API\n"
+   },
+   "expect": {
+    "chapters": [
+     "DOC-api.md"
+    ]
+   }
+  },
+  {
+   "name": "list item and table cell",
+   "root": "# DOC\n- [B](DOC-b.md)\n| [A](DOC-a.md) | x |\n- again [B](DOC-b.md)\n",
+   "files": {
+    "DOC-a.md": "# A\n",
+    "DOC-b.md": "# B\n"
+   },
+   "expect": {
+    "chapters": [
+     "DOC-b.md",
+     "DOC-a.md"
+    ]
+   }
+  },
+  {
+   "name": "3-space indent is a normal line",
+   "root": "# DOC\n   [API](DOC-api.md)\n",
+   "files": {
+    "DOC-api.md": "# API\n"
+   },
+   "expect": {
+    "chapters": [
+     "DOC-api.md"
+    ]
+   }
+  },
+  {
+   "name": "link inside a backtick fence",
+   "root": "# DOC\n```md\n[API](DOC-api.md)\n```\n",
+   "files": {
+    "DOC-api.md": "# API\n"
+   },
+   "expect": {
+    "refuse": [
+     "DOC-api.md"
+    ]
+   }
+  },
+  {
+   "name": "CHAN-29: 4-backtick fence holding a 3-backtick line",
+   "root": "# DOC\n````markdown\n```\n[example](DOC-api.md)\n````\n",
+   "files": {
+    "DOC-api.md": "# API\n"
+   },
+   "expect": {
+    "refuse": [
+     "DOC-api.md"
+    ]
+   }
+  },
+  {
+   "name": "tilde fence holding a backtick fence line",
+   "root": "# DOC\n~~~\n```\n[API](DOC-api.md)\n~~~\n",
+   "files": {
+    "DOC-api.md": "# API\n"
+   },
+   "expect": {
+    "refuse": [
+     "DOC-api.md"
+    ]
+   }
+  },
+  {
+   "name": "closing fence with trailing text does not close",
+   "root": "# DOC\n```\n``` not a close\n[API](DOC-api.md)\n",
+   "files": {
+    "DOC-api.md": "# API\n"
+   },
+   "expect": {
+    "refuse": [
+     "DOC-api.md"
+    ]
+   }
+  },
+  {
+   "name": "unclosed fence runs to the end",
+   "root": "# DOC\n```\n[API](DOC-api.md)\n",
+   "files": {
+    "DOC-api.md": "# API\n"
+   },
+   "expect": {
+    "refuse": [
+     "DOC-api.md"
+    ]
+   }
+  },
+  {
+   "name": "longer closing tilde fence closes, link after it counts",
+   "root": "# DOC\n~~~\nx\n~~~~~\n[API](DOC-api.md)\n",
+   "files": {
+    "DOC-api.md": "# API\n"
+   },
+   "expect": {
+    "chapters": [
+     "DOC-api.md"
+    ]
+   }
+  },
+  {
+   "name": "backtick info string with a backtick is not a fence",
+   "root": "# DOC\n```a`b\n[API](DOC-api.md)\n",
+   "files": {
+    "DOC-api.md": "# API\n"
+   },
+   "expect": {
+    "chapters": [
+     "DOC-api.md"
+    ]
+   }
+  },
+  {
+   "name": "inline code span",
+   "root": "# DOC\nUse `[API](DOC-api.md)` as example.\n",
+   "files": {
+    "DOC-api.md": "# API\n"
+   },
+   "expect": {
+    "refuse": [
+     "DOC-api.md"
+    ]
+   }
+  },
+  {
+   "name": "double-backtick span holding a single backtick",
+   "root": "# DOC\nx `` a ` [API](DOC-api.md) `` y\n",
+   "files": {
+    "DOC-api.md": "# API\n"
+   },
+   "expect": {
+    "refuse": [
+     "DOC-api.md"
+    ]
+   }
+  },
+  {
+   "name": "unmatched backtick is literal",
+   "root": "# DOC\nA ` then [API](DOC-api.md)\n",
+   "files": {
+    "DOC-api.md": "# API\n"
+   },
+   "expect": {
+    "chapters": [
+     "DOC-api.md"
+    ]
+   }
+  },
+  {
+   "name": "HTML comment on one line",
+   "root": "# DOC\n<!-- [API](DOC-api.md) -->\n",
+   "files": {
+    "DOC-api.md": "# API\n"
+   },
+   "expect": {
+    "refuse": [
+     "DOC-api.md"
+    ]
+   }
+  },
+  {
+   "name": "HTML comment over lines, link after it",
+   "root": "# DOC\n<!-- start\n[old](DOC-a.md)\nend --> [B](DOC-b.md)\n",
+   "files": {
+    "DOC-a.md": "# A\n",
+    "DOC-b.md": "# B\n"
+   },
+   "expect": {
+    "refuse": [
+     "DOC-a.md"
+    ]
+   }
+  },
+  {
+   "name": "HTML comment closed, link after it on the same line",
+   "root": "# DOC\n<!-- note --> [API](DOC-api.md)\n",
+   "files": {
+    "DOC-api.md": "# API\n"
+   },
+   "expect": {
+    "chapters": [
+     "DOC-api.md"
+    ]
+   }
+  },
+  {
+   "name": "blockquote",
+   "root": "# DOC\n> [API](DOC-api.md)\n",
+   "files": {
+    "DOC-api.md": "# API\n"
+   },
+   "expect": {
+    "refuse": [
+     "DOC-api.md"
+    ]
+   }
+  },
+  {
+   "name": "4-space indent is code",
+   "root": "# DOC\n    [API](DOC-api.md)\n",
+   "files": {
+    "DOC-api.md": "# API\n"
+   },
+   "expect": {
+    "refuse": [
+     "DOC-api.md"
+    ]
+   }
+  },
+  {
+   "name": "tab indent",
+   "root": "# DOC\n\t[API](DOC-api.md)\n",
+   "files": {
+    "DOC-api.md": "# API\n"
+   },
+   "expect": {
+    "refuse": [
+     "DOC-api.md"
+    ]
+   }
+  },
+  {
+   "name": "reference-style link",
+   "root": "# DOC\n[API][1]\n\n[1]: DOC-api.md\n",
+   "files": {
+    "DOC-api.md": "# API\n"
+   },
+   "expect": {
+    "refuse": [
+     "DOC-api.md"
+    ]
+   }
+  },
+  {
+   "name": "link with a title",
+   "root": "# DOC\n[API](DOC-api.md \"API\")\n",
+   "files": {
+    "DOC-api.md": "# API\n"
+   },
+   "expect": {
+    "refuse": [
+     "DOC-api.md"
+    ]
+   }
+  },
+  {
+   "name": "plain mention",
+   "root": "# DOC\nSee DOC-api.md for the API.\n",
+   "files": {
+    "DOC-api.md": "# API\n"
+   },
+   "expect": {
+    "refuse": [
+     "DOC-api.md"
+    ]
+   }
+  },
+  {
+   "name": "CHANGELOG mention is not a chapter",
+   "root": "# DOC\nHistory: DOC-CHANGELOG.md\n",
+   "files": {
+    "DOC-CHANGELOG.md": "# log\n"
+   },
+   "expect": {
+    "chapters": []
+   }
+  },
+  {
+   "name": "unlinked, unmentioned same-prefix file",
+   "root": "# DOC\nNo chapters.\n",
+   "files": {
+    "DOC-api.md": "# API\n"
+   },
+   "expect": {
+    "chapters": []
+   }
+  },
+  {
+   "name": "linked chapter missing",
+   "root": "# DOC\n[M](DOC-missing.md)\n",
+   "files": {},
+   "expect": {
+    "refuse": [
+     "DOC-missing.md"
+    ]
+   }
+  },
+  {
+   "name": "CRLF fence",
+   "root": "# DOC\r\n```\r\n[API](DOC-api.md)\r\n```\r\n",
+   "files": {
+    "DOC-api.md": "# API\n"
+   },
+   "expect": {
+    "refuse": [
+     "DOC-api.md"
+    ]
+   }
+  },
+  {
+   "name": "other prefix is ignored",
+   "root": "# DOC\n[S](PRD-x.md)\n",
+   "files": {
+    "PRD-x.md": "# x\n"
+   },
+   "expect": {
+    "chapters": []
+   }
+  },
+  {
+   "name": "chapter is a symlink",
+   "root": "# DOC\n[API](DOC-api.md)\n",
+   "files": {
+    "real-api.md": "# API\n"
+   },
+   "symlinks": {
+    "DOC-api.md": "real-api.md"
+   },
+   "expect": {
+    "refuse": [
+     "DOC-api.md"
+    ]
+   }
+  },
+  {
+   "name": "root is a symlink",
+   "root": "# DOC\n[API](DOC-api.md)\n",
+   "files": {
+    "DOC-api.md": "# API\n"
+   },
+   "root_symlink": true,
+   "expect": {
+    "refuse": [
+     "DOC.md"
+    ]
+   }
+  },
+  {
+   "name": "CHAN-39: HTML comment closed on a block-quote line",
+   "root": "# DOC\n<!-- start\n> --> [API](DOC-api.md)\n",
+   "files": {
+    "DOC-api.md": "# API\n"
+   },
+   "expect": {
+    "refuse": [
+     "DOC-api.md"
+    ]
+   }
+  },
+  {
+   "name": "CHAN-40: byte-order mark before a fence",
+   "root": "﻿```\n[API](DOC-api.md)\n```\n",
+   "files": {
+    "DOC-api.md": "# API\n"
+   },
+   "expect": {
+    "refuse": [
+     "DOC-api.md"
+    ]
+   }
+  },
+  {
+   "name": "byte-order mark before a link line",
+   "root": "﻿[API](DOC-api.md)\n",
+   "files": {
+    "DOC-api.md": "# API\n"
+   },
+   "expect": {
+    "chapters": [
+     "DOC-api.md"
+    ]
+   }
+  },
+  {
+   "name": "invalid UTF-8 bytes then a link",
+   "root_prefix_hex": "c328ff0a",
+   "root": "résumé [API](DOC-api.md)\n",
+   "files": {
+    "DOC-api.md": "# API\n"
+   },
+   "expect": {
+    "chapters": [
+     "DOC-api.md"
+    ]
+   }
+  },
+  {
+   "name": "non-breaking spaces are not indentation",
+   "root": "    [API](DOC-api.md)\n",
+   "files": {
+    "DOC-api.md": "# API\n"
+   },
+   "expect": {
+    "chapters": [
+     "DOC-api.md"
+    ]
+   }
+  },
+  {
+   "name": "U+2028 is not a line break",
+   "root": "> quoted [API](DOC-api.md)\n",
+   "files": {
+    "DOC-api.md": "# API\n"
+   },
+   "expect": {
+    "refuse": [
+     "DOC-api.md"
+    ]
+   }
+  }
+ ]
+}

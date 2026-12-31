@@ -1,0 +1,67 @@
+[
+  {
+    "name": "required fields",
+    "text": "{\"repo\": \"acme/app\", \"path\": \"flows/main.yaml\", \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"ticket\": \"FR-0412\"}",
+    "ok": true
+  },
+  {
+    "name": "extras and comments",
+    "text": "\n # comment\r\n{\"repo\": \"acme/app\", \"path\": \"flows/main.yaml\", \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"ticket\": \"FR-0412\", \"extra\": true}",
+    "ok": true
+  },
+  {
+    "name": "empty",
+    "text": "",
+    "ok": true
+  },
+  {
+    "name": "missing ticket",
+    "text": "{\"repo\": \"acme/app\", \"path\": \"flows/main.yaml\", \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+    "ok": false
+  },
+  {
+    "name": "short hash",
+    "text": "{\"repo\": \"acme/app\", \"path\": \"flows/main.yaml\", \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"ticket\": \"FR-0412\"}",
+    "ok": false
+  },
+  {
+    "name": "uppercase hash",
+    "text": "{\"repo\": \"acme/app\", \"path\": \"flows/main.yaml\", \"sha256\": \"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\", \"ticket\": \"FR-0412\"}",
+    "ok": false
+  },
+  {
+    "name": "invalid JSON",
+    "text": "invalid",
+    "ok": false
+  },
+  {
+    "name": "traversal",
+    "text": "{\"repo\": \"acme/app\", \"path\": \"flows/../main.yaml\", \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"ticket\": \"FR-0412\"}",
+    "ok": false
+  },
+  {
+    "name": "invalid ticket",
+    "text": "{\"repo\": \"acme/app\", \"path\": \"flows/main.yaml\", \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"ticket\": \"invalid value\"}",
+    "ok": false
+  },
+  {
+    "name": "absolute path",
+    "text": "{\"repo\": \"acme/app\", \"path\": \"/main.yaml\", \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"ticket\": \"FR-0412\"}",
+    "ok": false
+  },
+  {
+    "name": "invalid after valid",
+    "text": "{\"repo\": \"acme/app\", \"path\": \"flows/main.yaml\", \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"ticket\": \"FR-0412\"}\ninvalid",
+    "ok": false
+  },
+  {
+    "name": "duplicate approval with same ticket",
+    "ok": false,
+    "text": "{\"repo\": \"ACME/APP\", \"path\": \"flows/main.yaml\", \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"ticket\": \"FR-1\"}\n{\"repo\": \"acme/app\", \"path\": \"flows/main.yaml\", \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"ticket\": \"FR-1\"}"
+  },
+  {
+    "name": "duplicate approval with different ticket",
+    "ok": false,
+    "text": "{\"repo\": \"ACME/APP\", \"path\": \"flows/main.yaml\", \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"ticket\": \"FR-1\"}\n{\"repo\": \"acme/app\", \"path\": \"flows/main.yaml\", \"sha256\": \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\", \"ticket\": \"FR-2\"}"
+  }
+]

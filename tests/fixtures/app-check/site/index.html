@@ -1,0 +1,15 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Log in</title></head>
+<body>
+  <h1>Log in</h1>
+  <form id="f">
+    <input id="email" type="email"><input id="pass" type="password">
+    <button id="go" type="submit">Go</button>
+  </form>
+  <script>
+    document.getElementById("f").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (document.getElementById("pass").value) location.href = "dashboard.html";
+    });
+  </script>
+</body></html>

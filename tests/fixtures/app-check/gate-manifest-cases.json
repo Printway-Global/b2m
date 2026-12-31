@@ -1,0 +1,19 @@
+[
+  ["approved", "{base}", {}, {}, "pass", null, "ticket FR-0412", null],
+  ["empty ledger", "{base}", {}, null, "block", "evidence_mismatch", "not approved; base version applies", null],
+  ["wrong blob", "{base}", {"blob": "0000000000000000000000000000000000000000"}, {}, "block", "evidence_mismatch", null, null],
+  ["wrong manifest digest", "{base}", {"sha256": "0000000000000000000000000000000000000000000000000000000000000000"}, {}, "block", "evidence_mismatch", null, null],
+  ["base source", "{base}", {"blob": "8888888888888888888888888888888888888888", "source": "base"}, {}, "block", "evidence_mismatch", null, null, 17, "{repo}/git/trees/{base_tree}"],
+  ["wrong repo", "{base}", {}, {"repo": "acme/other"}, "block", "evidence_mismatch", "not approved; base version applies", null],
+  ["wrong path", "{base}", {}, {"path": "other.yaml"}, "block", "evidence_mismatch", "not approved; base version applies", null],
+  ["wrong digest", "{base}", {}, {"sha256": "0000000000000000000000000000000000000000000000000000000000000000"}, "block", "evidence_mismatch", "not approved; base version applies", null],
+  ["unknown source", "{base}", {"source": "head"}, {}, "block", "invalid", null, null, 10, null],
+  ["missing sha256", "{base}", {"sha256": null}, {}, "block", "invalid", null, null],
+  ["approved trailing slash", "{base}/", {}, {}, "pass", null, "ticket FR-0412", ["login"]],
+  ["approved double trailing slash", "{base}//", {}, {}, "pass", null, "ticket FR-0412", ["login"]],
+  ["approved double interior slash", "{inner}", {}, {}, "pass", null, "ticket FR-0412", ["login"]],
+  ["bad BASE digest", "{base}", {"source": "base", "sha256": "0000000000000000000000000000000000000000000000000000000000000000"}, {}, "block", "evidence_mismatch", null, null, 18, "{repo}/git/blobs/{base_blob}"],
+  ["first of two digests", "{base}", {"source": "base", "sha256": "0000000000000000000000000000000000000000000000000000000000000000"}, {}, "block", "evidence_mismatch", null, null, 18, "{repo}/git/blobs/{base_blob}"],
+  ["unmapped after bad digest", "{base}", {"source": "base", "sha256": "0000000000000000000000000000000000000000000000000000000000000000"}, {}, "block", "evidence_mismatch", null, ["login"], 25, "{repo}/git/blobs/{head_blob}"],
+  ["bad BASE digest without flow changes", "{base}", {"source": "base", "sha256": "0000000000000000000000000000000000000000000000000000000000000000"}, null, "block", "evidence_mismatch", null, null]
+]

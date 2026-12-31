@@ -1,0 +1,22 @@
+kit:      { version: "0.1.0", sha256: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", draft: false }
+project:  { name: demo, default_branch: main, output_language: en }
+docs:     { specs: docs/specs, prd_srs: docs/prd-srs, decisions: docs/decisions, max_chars: 240000 }
+pr:       { max_lines: 800 }
+review:   { max_rounds: 4, root_cause_after_round: 2 }
+test:     { command: "pnpm run ci", ci_required: true, runs_on: test }   # comment
+sensitive_paths:
+  config: ['(^|/)package\.json$']
+auto_merge: { class_a: false }
+chains: []
+models:
+  vendors: [claude, codex]
+  writer: terra
+  fixer: sol
+  reviewer: astra
+machines:
+  split_code_test: true
+  list:
+    - { id: code-1, role: code, slots: 3, agents: [claude, codex] }
+    - id: test-1
+      role: test
+      slots: 2

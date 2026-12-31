@@ -1,0 +1,7 @@
+{
+  "name": "b2m",
+  "version": "0.2.3",
+  "description": "Agent coding pipeline from a note to a reviewed PR: spec gate, task-graph analyzer, PRs within an 800-line cap split by layer, full suite green before each review, independent reviewer, self-verification, grade A/B merge rules.",
+  "license": "Apache-2.0",
+  "keywords": ["agents", "code-review", "spec", "pipeline", "pull-requests"]
+}

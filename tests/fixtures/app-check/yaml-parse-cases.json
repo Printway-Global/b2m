@@ -1,0 +1,97 @@
+[
+  {
+    "name": "array key coerces to flows",
+    "text": "[flows]:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    steps:\n      - expect-visible: '#login'\n",
+    "ok": true
+  },
+  {
+    "name": "nested array key",
+    "text": "[[flows]]:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    steps:\n      - expect-visible: '#login'\n",
+    "ok": true
+  },
+  {
+    "name": "double quoted top key",
+    "text": "\"flows\":\n  - id: login\n    desc: Login\n    criteria: [Login]\n    steps:\n      - expect-visible: '#login'\n",
+    "ok": true
+  },
+  {
+    "name": "single quoted top key",
+    "text": "'flows':\n  - id: login\n    desc: Login\n    criteria: [Login]\n    steps:\n      - expect-visible: '#login'\n",
+    "ok": true
+  },
+  {
+    "name": "array key with null does not coerce to flows",
+    "text": "[flows, null]:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    steps:\n      - expect-visible: '#login'\n",
+    "ok": false
+  },
+  {
+    "name": "inline lists with quoted scalars",
+    "text": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login, 'Second']\n    steps:\n      - expect-visible: '#login'\n",
+    "ok": true
+  },
+  {
+    "name": "inline map",
+    "text": "flows: [{id: login}]\n",
+    "ok": false
+  },
+  {
+    "name": "comment outside strings",
+    "text": "# Top comment\nflows: # list\n  - id: login\n    desc: 'Login # visible' # note\n    criteria: [Login]\n    steps:\n      - expect-visible: '#login'\n",
+    "ok": true
+  },
+  {
+    "name": "tab indent",
+    "text": "flows:\n\t- id: login\n    desc: Login\n    criteria: [Login]\n    steps:\n      - expect-visible: '#login'\n",
+    "ok": false
+  },
+  {
+    "name": "anchor and alias",
+    "text": "flows: &fixture\n  - id: login\n    desc: Login\n    criteria: [Login]\n    steps:\n      - expect-visible: '#login'\nlogin: *fixture\n",
+    "ok": false
+  },
+  {
+    "name": "alias alone",
+    "text": "flows: *fixture\n",
+    "ok": false
+  },
+  {
+    "name": "multiple YAML documents",
+    "text": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    steps:\n      - expect-visible: '#login'\n---\nflows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    steps:\n      - expect-visible: '#login'\n",
+    "ok": false
+  },
+  {
+    "name": "duplicate top key after coercion",
+    "text": "[flows]:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    steps:\n      - expect-visible: '#login'\n'flows': []\n",
+    "ok": false
+  },
+  {
+    "name": "duplicate step key",
+    "text": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    steps:\n      - expect-visible: '#login'\n        expect-visible: '#duplicate'\n",
+    "ok": false
+  },
+  {
+    "name": "duplicate flow ID",
+    "text": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    steps:\n      - expect-visible: '#login'\n  - id: login\n    desc: Login\n    criteria: [Login]\n    steps:\n      - expect-visible: '#login'\n",
+    "ok": false
+  },
+  {
+    "name": "indentless sequence",
+    "text": "flows:\n- id: login\n  desc: Login\n  criteria: [Login]\n  steps:\n    - expect-visible: '#login'\n",
+    "ok": true
+  },
+  {
+    "name": "CRLF",
+    "text": "flows:\r\n  - id: login\r\n    desc: Login\r\n    criteria: [Login]\r\n    steps:\r\n      - expect-visible: '#login'\r\n",
+    "ok": true
+  },
+  {
+    "name": "unsupported inline quoted comma",
+    "text": "flows:\n  - id: login\n    desc: Login\n    criteria: [\"A, B\"]\n    steps:\n      - expect-visible: '#login'\n",
+    "ok": false
+  },
+  {
+    "name": "unsupported block scalar",
+    "text": "flows:\n  - id: login\n    desc: |\n      Login\n    criteria: [Login]\n    steps:\n      - expect-visible: '#login'\n",
+    "ok": false
+  }
+]

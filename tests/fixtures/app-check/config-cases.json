@@ -1,0 +1,1179 @@
+[
+  {
+    "name": "minimal",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\n",
+    "expect": "ok"
+  },
+  {
+    "name": "numeric version and literal glob brackets",
+    "yaml": "version: 1.0\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"app/[id]/page.tsx\",\"**/*.test.ts\",\"a/?/b\"]\n",
+    "expect": "ok"
+  },
+  {
+    "name": "nullable runner options",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nbuild: null\nstart: null\nbase_url: null\nready_timeout_s: null\n",
+    "expect": "ok"
+  },
+  {
+    "name": "unknown key",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nextra: \"bad\"\n",
+    "expect": "invalid",
+    "keys": [
+      "extra"
+    ]
+  },
+  {
+    "name": "missing version",
+    "yaml": "enforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\n",
+    "expect": "invalid",
+    "keys": [
+      "version"
+    ]
+  },
+  {
+    "name": "missing enforce",
+    "yaml": "version: 1\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\n",
+    "expect": "invalid",
+    "keys": [
+      "enforce"
+    ]
+  },
+  {
+    "name": "missing feature_map",
+    "yaml": "version: 1\nenforce: \"warn\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\n",
+    "expect": "invalid",
+    "keys": [
+      "feature_map"
+    ]
+  },
+  {
+    "name": "missing flows_dir",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nui_paths: [\"apps/web/src/**\"]\n",
+    "expect": "invalid",
+    "keys": [
+      "flows_dir"
+    ]
+  },
+  {
+    "name": "missing ui_paths",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\n",
+    "expect": "invalid",
+    "keys": [
+      "ui_paths"
+    ]
+  },
+  {
+    "name": "version 2",
+    "yaml": "version: 2\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\n",
+    "expect": "invalid",
+    "keys": [
+      "version"
+    ]
+  },
+  {
+    "name": "version \"1\"",
+    "yaml": "version: \"1\"\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\n",
+    "expect": "invalid",
+    "keys": [
+      "version"
+    ]
+  },
+  {
+    "name": "version true",
+    "yaml": "version: true\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\n",
+    "expect": "invalid",
+    "keys": [
+      "version"
+    ]
+  },
+  {
+    "name": "enforce off",
+    "yaml": "version: 1\nenforce: off\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\n",
+    "expect": "invalid",
+    "keys": [
+      "enforce"
+    ]
+  },
+  {
+    "name": "ui_paths []",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: []\n",
+    "expect": "invalid",
+    "keys": [
+      "ui_paths"
+    ]
+  },
+  {
+    "name": "ui_paths \"src/**\"",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: \"src/**\"\n",
+    "expect": "invalid",
+    "keys": [
+      "ui_paths"
+    ]
+  },
+  {
+    "name": "unmapped some",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nunmapped: some\n",
+    "expect": "invalid",
+    "keys": [
+      "unmapped"
+    ]
+  },
+  {
+    "name": "ready_timeout_s 0",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nready_timeout_s: 0\n",
+    "expect": "invalid",
+    "keys": [
+      "ready_timeout_s"
+    ]
+  },
+  {
+    "name": "ready_timeout_s 1.5",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nready_timeout_s: 1.5\n",
+    "expect": "invalid",
+    "keys": [
+      "ready_timeout_s"
+    ]
+  },
+  {
+    "name": "base_url 3005",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nbase_url: 3005\n",
+    "expect": "invalid",
+    "keys": [
+      "base_url"
+    ]
+  },
+  {
+    "name": "build \"\"",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nbuild: \"\"\n",
+    "expect": "invalid",
+    "keys": [
+      "build"
+    ]
+  },
+  {
+    "name": "start false",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nstart: false\n",
+    "expect": "invalid",
+    "keys": [
+      "start"
+    ]
+  },
+  {
+    "name": "exclude null",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nexclude: null\n",
+    "expect": "invalid",
+    "keys": [
+      "exclude"
+    ]
+  },
+  {
+    "name": "feature_map \"./FEATURE_MAP.md\"",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"./FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\n",
+    "expect": "invalid",
+    "keys": [
+      "feature_map"
+    ]
+  },
+  {
+    "name": "flows_dir \"/tmp\"",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"/tmp\"\nui_paths: [\"apps/web/src/**\"]\n",
+    "expect": "invalid",
+    "keys": [
+      "flows_dir"
+    ]
+  },
+  {
+    "name": "invalid glob '{a,b}'",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: \n  - \"{a,b}\"\n",
+    "expect": "invalid",
+    "keys": [
+      "ui_paths[0]"
+    ]
+  },
+  {
+    "name": "invalid glob 'a**'",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: \n  - \"a**\"\n",
+    "expect": "invalid",
+    "keys": [
+      "ui_paths[0]"
+    ]
+  },
+  {
+    "name": "invalid glob '/abs'",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: \n  - \"/abs\"\n",
+    "expect": "invalid",
+    "keys": [
+      "ui_paths[0]"
+    ]
+  },
+  {
+    "name": "invalid glob 'dir/'",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: \n  - \"dir/\"\n",
+    "expect": "invalid",
+    "keys": [
+      "ui_paths[0]"
+    ]
+  },
+  {
+    "name": "invalid glob 'a/../b'",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: \n  - \"a/../b\"\n",
+    "expect": "invalid",
+    "keys": [
+      "ui_paths[0]"
+    ]
+  },
+  {
+    "name": "invalid glob 'a//b'",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: \n  - \"a//b\"\n",
+    "expect": "invalid",
+    "keys": [
+      "ui_paths[0]"
+    ]
+  },
+  {
+    "name": "invalid glob '!a'",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: \n  - \"!a\"\n",
+    "expect": "invalid",
+    "keys": [
+      "ui_paths[0]"
+    ]
+  },
+  {
+    "name": "invalid glob 'a/./b'",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: \n  - \"a/./b\"\n",
+    "expect": "invalid",
+    "keys": [
+      "ui_paths[0]"
+    ]
+  },
+  {
+    "name": "invalid glob '**.ts'",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: \n  - \"**.ts\"\n",
+    "expect": "invalid",
+    "keys": [
+      "ui_paths[0]"
+    ]
+  },
+  {
+    "name": "invalid glob ''",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: \n  - \"\"\n",
+    "expect": "invalid",
+    "keys": [
+      "ui_paths[0]"
+    ]
+  },
+  {
+    "name": "invalid exclude entry",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nexclude: [12]\n",
+    "expect": "invalid",
+    "keys": [
+      "exclude[0]"
+    ]
+  },
+  {
+    "name": "empty file",
+    "yaml": "",
+    "expect": "invalid",
+    "keys": [
+      "root"
+    ]
+  },
+  {
+    "name": "control escape",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nbuild: \"a\\tb\"\n",
+    "expect": "invalid",
+    "keys": [
+      "build"
+    ]
+  },
+  {
+    "name": "multiple validation errors",
+    "yaml": "version: 2\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nexclude: [false]\nunknown: true\n",
+    "expect": "invalid",
+    "keys": [
+      "version",
+      "exclude[0]",
+      "unknown"
+    ]
+  },
+  {
+    "name": "C23 zero build timeout",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nbuild_timeout_s: 0\n",
+    "expect": "invalid",
+    "keys": [
+      "build_timeout_s"
+    ]
+  },
+  {
+    "name": "C23 fractional flow timeout",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nflows_timeout_s: 1.5\n",
+    "expect": "invalid",
+    "keys": [
+      "flows_timeout_s"
+    ]
+  },
+  {
+    "name": "C23 stack env scalar",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nstack_env: \"A\"\n",
+    "expect": "invalid",
+    "keys": [
+      "stack_env"
+    ]
+  },
+  {
+    "name": "C23 invalid stack env name",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nstack_env: [\"a-b\"]\n",
+    "expect": "invalid",
+    "keys": [
+      "stack_env"
+    ]
+  },
+  {
+    "name": "C23 runner config",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nbuild_timeout_s: 60\nflows_timeout_s: 120\nstack_env: [\"FOO\"]\n",
+    "expect": "ok"
+  },
+  {
+    "name": "timeout overflow (10^309)",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nready_timeout_s: 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\nbuild_timeout_s: 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\nflows_timeout_s: 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n",
+    "expect": "invalid",
+    "keys": [
+      "ready_timeout_s",
+      "build_timeout_s",
+      "flows_timeout_s"
+    ]
+  },
+  {
+    "name": "timeout upper limit",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nready_timeout_s: 86400\nbuild_timeout_s: 86400\nflows_timeout_s: 86400\n",
+    "expect": "ok"
+  },
+  {
+    "name": "build_timeout_s and flows_timeout_s 86401",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nbuild_timeout_s: 86401\nflows_timeout_s: 86401\n",
+    "expect": "invalid",
+    "keys": [
+      "build_timeout_s",
+      "flows_timeout_s"
+    ]
+  },
+  {
+    "name": "ready_timeout_s 86401",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nready_timeout_s: 86401\n",
+    "expect": "ok"
+  },
+  {
+    "name": "ready_timeout_s 9007199254740991",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nready_timeout_s: 9007199254740991\n",
+    "expect": "ok"
+  },
+  {
+    "name": "ready_timeout_s 9007199254740992",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nready_timeout_s: 9007199254740992\n",
+    "expect": "ok"
+  },
+  {
+    "name": "ready_timeout_s 9007199254740993",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nready_timeout_s: 9007199254740993\n",
+    "expect": "ok"
+  },
+  {
+    "name": "ready_timeout_s 10^308",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nready_timeout_s: 100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n",
+    "expect": "ok"
+  },
+  {
+    "name": "ready_timeout_s 10^309",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nready_timeout_s: 1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000\n",
+    "expect": "invalid",
+    "keys": [
+      "ready_timeout_s"
+    ]
+  },
+  {
+    "name": "ready_timeout_s -1",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nready_timeout_s: -1\n",
+    "expect": "invalid",
+    "keys": [
+      "ready_timeout_s"
+    ]
+  },
+  {
+    "name": "ready_timeout_s null",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nready_timeout_s: null\n",
+    "expect": "ok"
+  },
+  {
+    "name": "D37 require_signed true",
+    "yaml": "version: 1\nenforce: warn\nfeature_map: docs/FEATURE_MAP.md\nflows_dir: apps/web/e2e/flows\nui_paths: [\"apps/web/src/**\"]\nrequire_signed: true\n",
+    "expect": "ok"
+  },
+  {
+    "name": "D37 require_signed false",
+    "yaml": "version: 1\nenforce: warn\nfeature_map: docs/FEATURE_MAP.md\nflows_dir: apps/web/e2e/flows\nui_paths: [\"apps/web/src/**\"]\nrequire_signed: false\n",
+    "expect": "ok"
+  },
+  {
+    "name": "D37 require_signed \"yes\"",
+    "yaml": "version: 1\nenforce: warn\nfeature_map: docs/FEATURE_MAP.md\nflows_dir: apps/web/e2e/flows\nui_paths: [\"apps/web/src/**\"]\nrequire_signed: \"yes\"\n",
+    "expect": "invalid",
+    "keys": [
+      "require_signed"
+    ]
+  },
+  {
+    "name": "D37 require_signed 1",
+    "yaml": "version: 1\nenforce: warn\nfeature_map: docs/FEATURE_MAP.md\nflows_dir: apps/web/e2e/flows\nui_paths: [\"apps/web/src/**\"]\nrequire_signed: 1\n",
+    "expect": "invalid",
+    "keys": [
+      "require_signed"
+    ]
+  },
+  {
+    "name": "D37 require_signed null",
+    "yaml": "version: 1\nenforce: warn\nfeature_map: docs/FEATURE_MAP.md\nflows_dir: apps/web/e2e/flows\nui_paths: [\"apps/web/src/**\"]\nrequire_signed: null\n",
+    "expect": "invalid",
+    "keys": [
+      "require_signed"
+    ]
+  },
+  {
+    "name": "run environment with TOTP offset",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: .local/vars.env\nrun_env: [APP_PASSWORD, APP_TOTP]\ntotp_offset_env: TEST_CLOCK_OFFSET\n",
+    "expect": "ok"
+  },
+  {
+    "name": "run environment without offset",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: .local/vars.env\nrun_env: [APP_PASSWORD, APP_TOTP]\n",
+    "expect": "ok"
+  },
+  {
+    "name": "TOTP offset from shell",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\ntotp_offset_env: TEST_CLOCK_OFFSET\n",
+    "expect": "ok"
+  },
+  {
+    "name": "run environment file without names",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: .local/vars.env\n",
+    "expect": "invalid",
+    "keys": [
+      "run_env"
+    ]
+  },
+  {
+    "name": "run environment names without file",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env: [APP_PASSWORD, APP_TOTP]\n",
+    "expect": "invalid",
+    "keys": [
+      "run_env"
+    ]
+  },
+  {
+    "name": "run environment unsafe path '/tmp/vars'",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: \"/tmp/vars\"\nrun_env: [APP_PASSWORD, APP_TOTP]\n",
+    "expect": "invalid",
+    "keys": [
+      "run_env_file"
+    ]
+  },
+  {
+    "name": "run environment unsafe path 'C:/vars'",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: \"C:/vars\"\nrun_env: [APP_PASSWORD, APP_TOTP]\n",
+    "expect": "invalid",
+    "keys": [
+      "run_env_file"
+    ]
+  },
+  {
+    "name": "run environment unsafe path 'a/../vars'",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: \"a/../vars\"\nrun_env: [APP_PASSWORD, APP_TOTP]\n",
+    "expect": "invalid",
+    "keys": [
+      "run_env_file"
+    ]
+  },
+  {
+    "name": "run environment unsafe path 'a/./vars'",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: \"a/./vars\"\nrun_env: [APP_PASSWORD, APP_TOTP]\n",
+    "expect": "invalid",
+    "keys": [
+      "run_env_file"
+    ]
+  },
+  {
+    "name": "run environment unsafe path 'a//vars'",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: \"a//vars\"\nrun_env: [APP_PASSWORD, APP_TOTP]\n",
+    "expect": "invalid",
+    "keys": [
+      "run_env_file"
+    ]
+  },
+  {
+    "name": "run environment unsafe path 'a/vars/'",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: \"a/vars/\"\nrun_env: [APP_PASSWORD, APP_TOTP]\n",
+    "expect": "invalid",
+    "keys": [
+      "run_env_file"
+    ]
+  },
+  {
+    "name": "run environment unsafe path 'a/.git/vars'",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: \"a/.git/vars\"\nrun_env: [APP_PASSWORD, APP_TOTP]\n",
+    "expect": "invalid",
+    "keys": [
+      "run_env_file"
+    ]
+  },
+  {
+    "name": "run environment unsafe path 'a/.GIT/vars'",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: \"a/.GIT/vars\"\nrun_env: [APP_PASSWORD, APP_TOTP]\n",
+    "expect": "invalid",
+    "keys": [
+      "run_env_file"
+    ]
+  },
+  {
+    "name": "run environment unsafe path 'a\\\\vars'",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: \"a\\\\vars\"\nrun_env: [APP_PASSWORD, APP_TOTP]\n",
+    "expect": "invalid",
+    "keys": [
+      "run_env_file"
+    ]
+  },
+  {
+    "name": "run environment unsafe path 'a\\tvars'",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: \"a\\tvars\"\nrun_env: [APP_PASSWORD, APP_TOTP]\n",
+    "expect": "invalid",
+    "keys": [
+      "run_env_file"
+    ]
+  },
+  {
+    "name": "run environment unsafe path 'a\\x85vars'",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: \"avars\"\nrun_env: [APP_PASSWORD, APP_TOTP]\n",
+    "expect": "invalid",
+    "keys": [
+      "run_env_file"
+    ]
+  },
+  {
+    "name": "run environment unsafe path ''",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: \"\"\nrun_env: [APP_PASSWORD, APP_TOTP]\n",
+    "expect": "invalid",
+    "keys": [
+      "run_env_file"
+    ]
+  },
+  {
+    "name": "run environment invalid list []",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: .local/vars.env\nrun_env: []\n",
+    "expect": "invalid",
+    "keys": [
+      "run_env"
+    ]
+  },
+  {
+    "name": "run environment invalid list [APP_PASSWORD, APP_PASSWORD]",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: .local/vars.env\nrun_env: [APP_PASSWORD, APP_PASSWORD]\n",
+    "expect": "invalid",
+    "keys": [
+      "run_env"
+    ]
+  },
+  {
+    "name": "run environment invalid list [app_password]",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: .local/vars.env\nrun_env: [app_password]\n",
+    "expect": "invalid",
+    "keys": [
+      "run_env"
+    ]
+  },
+  {
+    "name": "run environment invalid list [123]",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: .local/vars.env\nrun_env: [123]\n",
+    "expect": "invalid",
+    "keys": [
+      "run_env"
+    ]
+  },
+  {
+    "name": "run environment invalid list APP_PASSWORD",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: .local/vars.env\nrun_env: APP_PASSWORD\n",
+    "expect": "invalid",
+    "keys": [
+      "run_env"
+    ]
+  },
+  {
+    "name": "run environment invalid list null",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: .local/vars.env\nrun_env: null\n",
+    "expect": "invalid",
+    "keys": [
+      "run_env"
+    ]
+  },
+  {
+    "name": "run environment invalid list [GH_TOKEN]",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: .local/vars.env\nrun_env: [GH_TOKEN]\n",
+    "expect": "invalid",
+    "keys": [
+      "run_env"
+    ]
+  },
+  {
+    "name": "run environment invalid list [GITHUB_TOKEN]",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: .local/vars.env\nrun_env: [GITHUB_TOKEN]\n",
+    "expect": "invalid",
+    "keys": [
+      "run_env"
+    ]
+  },
+  {
+    "name": "run environment invalid list [SSH_KEY]",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: .local/vars.env\nrun_env: [SSH_KEY]\n",
+    "expect": "invalid",
+    "keys": [
+      "run_env"
+    ]
+  },
+  {
+    "name": "run environment invalid list [APP_CHECK_NONCE]",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: .local/vars.env\nrun_env: [APP_CHECK_NONCE]\n",
+    "expect": "invalid",
+    "keys": [
+      "run_env"
+    ]
+  },
+  {
+    "name": "run environment invalid list [DEPLOY_SSH_KEY_FILE]",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: .local/vars.env\nrun_env: [DEPLOY_SSH_KEY_FILE]\n",
+    "expect": "invalid",
+    "keys": [
+      "run_env"
+    ]
+  },
+  {
+    "name": "run environment invalid list [GIT_SSH_COMMAND]",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: .local/vars.env\nrun_env: [GIT_SSH_COMMAND]\n",
+    "expect": "invalid",
+    "keys": [
+      "run_env"
+    ]
+  },
+  {
+    "name": "TOTP offset invalid name APP_PASSWORD",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: .local/vars.env\nrun_env: [APP_PASSWORD, APP_TOTP]\ntotp_offset_env: APP_PASSWORD\n",
+    "expect": "invalid",
+    "keys": [
+      "totp_offset_env"
+    ]
+  },
+  {
+    "name": "TOTP offset invalid name bad",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: .local/vars.env\nrun_env: [APP_PASSWORD, APP_TOTP]\ntotp_offset_env: bad\n",
+    "expect": "invalid",
+    "keys": [
+      "totp_offset_env"
+    ]
+  },
+  {
+    "name": "TOTP offset invalid name [TEST_CLOCK_OFFSET]",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: .local/vars.env\nrun_env: [APP_PASSWORD, APP_TOTP]\ntotp_offset_env: [TEST_CLOCK_OFFSET]\n",
+    "expect": "invalid",
+    "keys": [
+      "totp_offset_env"
+    ]
+  },
+  {
+    "name": "TOTP offset invalid name null",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: .local/vars.env\nrun_env: [APP_PASSWORD, APP_TOTP]\ntotp_offset_env: null\n",
+    "expect": "invalid",
+    "keys": [
+      "totp_offset_env"
+    ]
+  },
+  {
+    "name": "TOTP offset invalid name APP_CHECK_SIGN_KEY",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: .local/vars.env\nrun_env: [APP_PASSWORD, APP_TOTP]\ntotp_offset_env: APP_CHECK_SIGN_KEY\n",
+    "expect": "invalid",
+    "keys": [
+      "totp_offset_env"
+    ]
+  },
+  {
+    "name": "TOTP offset invalid name GH_TOKEN",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: .local/vars.env\nrun_env: [APP_PASSWORD, APP_TOTP]\ntotp_offset_env: GH_TOKEN\n",
+    "expect": "invalid",
+    "keys": [
+      "totp_offset_env"
+    ]
+  },
+  {
+    "name": "TOTP offset invalid name DEPLOY_KEY",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: .local/vars.env\nrun_env: [APP_PASSWORD, APP_TOTP]\ntotp_offset_env: DEPLOY_KEY\n",
+    "expect": "invalid",
+    "keys": [
+      "totp_offset_env"
+    ]
+  },
+  {
+    "name": "run-env path +1",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: +1\nrun_env: [ACME_PASS]\n",
+    "expect": "invalid",
+    "keys": [
+      "run_env_file"
+    ]
+  },
+  {
+    "name": "run-env path \"+1\"",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: \"+1\"\nrun_env: [ACME_PASS]\n",
+    "expect": "invalid",
+    "keys": [
+      "run_env_file"
+    ]
+  },
+  {
+    "name": "run-env path vars.env",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: vars.env\nrun_env: [ACME_PASS]\n",
+    "expect": "invalid",
+    "keys": [
+      "run_env_file"
+    ]
+  },
+  {
+    "name": "run-env path \"run/vars env\"",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: \"run/vars env\"\nrun_env: [ACME_PASS]\n",
+    "expect": "invalid",
+    "keys": [
+      "run_env_file"
+    ]
+  },
+  {
+    "name": "run-env path \"run/vars+env\"",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: \"run/vars+env\"\nrun_env: [ACME_PASS]\n",
+    "expect": "invalid",
+    "keys": [
+      "run_env_file"
+    ]
+  },
+  {
+    "name": "run-env path \"run/é.env\"",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: \"run/é.env\"\nrun_env: [ACME_PASS]\n",
+    "expect": "invalid",
+    "keys": [
+      "run_env_file"
+    ]
+  },
+  {
+    "name": "run-env path A-1/_v.2",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: A-1/_v.2\nrun_env: [ACME_PASS]\n",
+    "expect": "ok",
+    "values": {
+      "run_env_file": "A-1/_v.2"
+    }
+  },
+  {
+    "name": "run-env path \"A-1/_v.2\"",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: \"A-1/_v.2\"\nrun_env: [ACME_PASS]\n",
+    "expect": "ok",
+    "values": {
+      "run_env_file": "A-1/_v.2"
+    }
+  },
+  {
+    "name": "run-env YAML names NULL",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: run/vars.env\nrun_env: [NULL]\n",
+    "expect": "ok",
+    "values": {
+      "run_env": [
+        "NULL"
+      ]
+    }
+  },
+  {
+    "name": "totp-offset YAML name NULL",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\ntotp_offset_env: NULL\n",
+    "expect": "ok",
+    "values": {
+      "totp_offset_env": "NULL"
+    }
+  },
+  {
+    "name": "run-env YAML names \"NULL\"",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: run/vars.env\nrun_env: [\"NULL\"]\n",
+    "expect": "ok",
+    "values": {
+      "run_env": [
+        "NULL"
+      ]
+    }
+  },
+  {
+    "name": "totp-offset YAML name \"NULL\"",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\ntotp_offset_env: \"NULL\"\n",
+    "expect": "ok",
+    "values": {
+      "totp_offset_env": "NULL"
+    }
+  },
+  {
+    "name": "run-env YAML names TRUE",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: run/vars.env\nrun_env: [TRUE]\n",
+    "expect": "ok",
+    "values": {
+      "run_env": [
+        "TRUE"
+      ]
+    }
+  },
+  {
+    "name": "totp-offset YAML name TRUE",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\ntotp_offset_env: TRUE\n",
+    "expect": "ok",
+    "values": {
+      "totp_offset_env": "TRUE"
+    }
+  },
+  {
+    "name": "run-env YAML names \"TRUE\"",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: run/vars.env\nrun_env: [\"TRUE\"]\n",
+    "expect": "ok",
+    "values": {
+      "run_env": [
+        "TRUE"
+      ]
+    }
+  },
+  {
+    "name": "totp-offset YAML name \"TRUE\"",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\ntotp_offset_env: \"TRUE\"\n",
+    "expect": "ok",
+    "values": {
+      "totp_offset_env": "TRUE"
+    }
+  },
+  {
+    "name": "run-env YAML names FALSE",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: run/vars.env\nrun_env: [FALSE]\n",
+    "expect": "ok",
+    "values": {
+      "run_env": [
+        "FALSE"
+      ]
+    }
+  },
+  {
+    "name": "totp-offset YAML name FALSE",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\ntotp_offset_env: FALSE\n",
+    "expect": "ok",
+    "values": {
+      "totp_offset_env": "FALSE"
+    }
+  },
+  {
+    "name": "run-env YAML names \"FALSE\"",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: run/vars.env\nrun_env: [\"FALSE\"]\n",
+    "expect": "ok",
+    "values": {
+      "run_env": [
+        "FALSE"
+      ]
+    }
+  },
+  {
+    "name": "totp-offset YAML name \"FALSE\"",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\ntotp_offset_env: \"FALSE\"\n",
+    "expect": "ok",
+    "values": {
+      "totp_offset_env": "FALSE"
+    }
+  },
+  {
+    "name": "run-env YAML names YES",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: run/vars.env\nrun_env: [YES]\n",
+    "expect": "ok",
+    "values": {
+      "run_env": [
+        "YES"
+      ]
+    }
+  },
+  {
+    "name": "totp-offset YAML name YES",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\ntotp_offset_env: YES\n",
+    "expect": "ok",
+    "values": {
+      "totp_offset_env": "YES"
+    }
+  },
+  {
+    "name": "run-env YAML names \"YES\"",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: run/vars.env\nrun_env: [\"YES\"]\n",
+    "expect": "ok",
+    "values": {
+      "run_env": [
+        "YES"
+      ]
+    }
+  },
+  {
+    "name": "totp-offset YAML name \"YES\"",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\ntotp_offset_env: \"YES\"\n",
+    "expect": "ok",
+    "values": {
+      "totp_offset_env": "YES"
+    }
+  },
+  {
+    "name": "run-env YAML names NO",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: run/vars.env\nrun_env: [NO]\n",
+    "expect": "ok",
+    "values": {
+      "run_env": [
+        "NO"
+      ]
+    }
+  },
+  {
+    "name": "totp-offset YAML name NO",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\ntotp_offset_env: NO\n",
+    "expect": "ok",
+    "values": {
+      "totp_offset_env": "NO"
+    }
+  },
+  {
+    "name": "run-env YAML names \"NO\"",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: run/vars.env\nrun_env: [\"NO\"]\n",
+    "expect": "ok",
+    "values": {
+      "run_env": [
+        "NO"
+      ]
+    }
+  },
+  {
+    "name": "totp-offset YAML name \"NO\"",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\ntotp_offset_env: \"NO\"\n",
+    "expect": "ok",
+    "values": {
+      "totp_offset_env": "NO"
+    }
+  },
+  {
+    "name": "run-env YAML names ON",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: run/vars.env\nrun_env: [ON]\n",
+    "expect": "ok",
+    "values": {
+      "run_env": [
+        "ON"
+      ]
+    }
+  },
+  {
+    "name": "totp-offset YAML name ON",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\ntotp_offset_env: ON\n",
+    "expect": "ok",
+    "values": {
+      "totp_offset_env": "ON"
+    }
+  },
+  {
+    "name": "run-env YAML names \"ON\"",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: run/vars.env\nrun_env: [\"ON\"]\n",
+    "expect": "ok",
+    "values": {
+      "run_env": [
+        "ON"
+      ]
+    }
+  },
+  {
+    "name": "totp-offset YAML name \"ON\"",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\ntotp_offset_env: \"ON\"\n",
+    "expect": "ok",
+    "values": {
+      "totp_offset_env": "ON"
+    }
+  },
+  {
+    "name": "run-env YAML names OFF",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: run/vars.env\nrun_env: [OFF]\n",
+    "expect": "ok",
+    "values": {
+      "run_env": [
+        "OFF"
+      ]
+    }
+  },
+  {
+    "name": "totp-offset YAML name OFF",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\ntotp_offset_env: OFF\n",
+    "expect": "ok",
+    "values": {
+      "totp_offset_env": "OFF"
+    }
+  },
+  {
+    "name": "run-env YAML names \"OFF\"",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: run/vars.env\nrun_env: [\"OFF\"]\n",
+    "expect": "ok",
+    "values": {
+      "run_env": [
+        "OFF"
+      ]
+    }
+  },
+  {
+    "name": "totp-offset YAML name \"OFF\"",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\ntotp_offset_env: \"OFF\"\n",
+    "expect": "ok",
+    "values": {
+      "totp_offset_env": "OFF"
+    }
+  },
+  {
+    "name": "run-env YAML names Y",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: run/vars.env\nrun_env: [Y]\n",
+    "expect": "ok",
+    "values": {
+      "run_env": [
+        "Y"
+      ]
+    }
+  },
+  {
+    "name": "totp-offset YAML name Y",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\ntotp_offset_env: Y\n",
+    "expect": "ok",
+    "values": {
+      "totp_offset_env": "Y"
+    }
+  },
+  {
+    "name": "run-env YAML names \"Y\"",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: run/vars.env\nrun_env: [\"Y\"]\n",
+    "expect": "ok",
+    "values": {
+      "run_env": [
+        "Y"
+      ]
+    }
+  },
+  {
+    "name": "totp-offset YAML name \"Y\"",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\ntotp_offset_env: \"Y\"\n",
+    "expect": "ok",
+    "values": {
+      "totp_offset_env": "Y"
+    }
+  },
+  {
+    "name": "run-env YAML names N",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: run/vars.env\nrun_env: [N]\n",
+    "expect": "ok",
+    "values": {
+      "run_env": [
+        "N"
+      ]
+    }
+  },
+  {
+    "name": "totp-offset YAML name N",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\ntotp_offset_env: N\n",
+    "expect": "ok",
+    "values": {
+      "totp_offset_env": "N"
+    }
+  },
+  {
+    "name": "run-env YAML names \"N\"",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: run/vars.env\nrun_env: [\"N\"]\n",
+    "expect": "ok",
+    "values": {
+      "run_env": [
+        "N"
+      ]
+    }
+  },
+  {
+    "name": "totp-offset YAML name \"N\"",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\ntotp_offset_env: \"N\"\n",
+    "expect": "ok",
+    "values": {
+      "totp_offset_env": "N"
+    }
+  },
+  {
+    "name": "run-env YAML names INF",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: run/vars.env\nrun_env: [INF]\n",
+    "expect": "ok",
+    "values": {
+      "run_env": [
+        "INF"
+      ]
+    }
+  },
+  {
+    "name": "totp-offset YAML name INF",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\ntotp_offset_env: INF\n",
+    "expect": "ok",
+    "values": {
+      "totp_offset_env": "INF"
+    }
+  },
+  {
+    "name": "run-env YAML names \"INF\"",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: run/vars.env\nrun_env: [\"INF\"]\n",
+    "expect": "ok",
+    "values": {
+      "run_env": [
+        "INF"
+      ]
+    }
+  },
+  {
+    "name": "totp-offset YAML name \"INF\"",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\ntotp_offset_env: \"INF\"\n",
+    "expect": "ok",
+    "values": {
+      "totp_offset_env": "INF"
+    }
+  },
+  {
+    "name": "run-env YAML names NAN",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: run/vars.env\nrun_env: [NAN]\n",
+    "expect": "ok",
+    "values": {
+      "run_env": [
+        "NAN"
+      ]
+    }
+  },
+  {
+    "name": "totp-offset YAML name NAN",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\ntotp_offset_env: NAN\n",
+    "expect": "ok",
+    "values": {
+      "totp_offset_env": "NAN"
+    }
+  },
+  {
+    "name": "run-env YAML names \"NAN\"",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\nrun_env_file: run/vars.env\nrun_env: [\"NAN\"]\n",
+    "expect": "ok",
+    "values": {
+      "run_env": [
+        "NAN"
+      ]
+    }
+  },
+  {
+    "name": "totp-offset YAML name \"NAN\"",
+    "yaml": "version: 1\nenforce: \"warn\"\nfeature_map: \"docs/FEATURE_MAP.md\"\nflows_dir: \"apps/web/e2e/flows\"\nui_paths: [\"apps/web/src/**\"]\ntotp_offset_env: \"NAN\"\n",
+    "expect": "ok",
+    "values": {
+      "totp_offset_env": "NAN"
+    }
+  }
+]

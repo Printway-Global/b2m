@@ -1,0 +1,474 @@
+{
+  "clean": {
+    "flows": [
+      {
+        "id": "login",
+        "desc": "Log in",
+        "criteria": [
+          "Login is visible"
+        ],
+        "route": "/login",
+        "expect_api": [
+          "GET /api/login 200"
+        ],
+        "steps": [
+          {
+            "goto": "/login"
+          },
+          {
+            "expect-visible": "#login",
+            "shot": true
+          }
+        ]
+      }
+    ]
+  },
+  "cases": [
+    {
+      "rule": "L01",
+      "level": "error",
+      "data": {
+        "flows": [
+          {
+            "id": "login",
+            "desc": "TODO",
+            "criteria": [
+              "Login is visible"
+            ],
+            "route": "/login",
+            "expect_api": [
+              "GET /api/login 200"
+            ],
+            "steps": [
+              {
+                "goto": "/login"
+              },
+              {
+                "expect-visible": "#login",
+                "shot": true
+              }
+            ]
+          }
+        ]
+      },
+      "previous": null,
+      "duplicate": false
+    },
+    {
+      "rule": "L02",
+      "level": "error",
+      "data": {
+        "flows": [
+          {
+            "id": "login",
+            "desc": "Log in",
+            "criteria": [
+              "Login is visible"
+            ],
+            "route": "/login",
+            "expect_api": [
+              "GET /api/login 200"
+            ],
+            "steps": [
+              {
+                "goto": "/login"
+              },
+              {
+                "expect-visible": "#login",
+                "shot": true
+              }
+            ]
+          }
+        ]
+      },
+      "previous": null,
+      "duplicate": true
+    },
+    {
+      "rule": "L03",
+      "level": "error",
+      "data": {
+        "flows": [
+          {
+            "id": "login",
+            "desc": "Log in",
+            "criteria": [
+              "Login is visible"
+            ],
+            "route": "/unknown",
+            "expect_api": [
+              "GET /api/login 200"
+            ],
+            "steps": [
+              {
+                "goto": "/login"
+              },
+              {
+                "expect-visible": "#login",
+                "shot": true
+              }
+            ]
+          }
+        ]
+      },
+      "previous": null,
+      "duplicate": false
+    },
+    {
+      "rule": "L04",
+      "level": "warn",
+      "data": {
+        "flows": [
+          {
+            "id": "login",
+            "desc": "Log in",
+            "criteria": [
+              "Login is visible"
+            ],
+            "expect_api": [
+              "GET /api/login 200"
+            ],
+            "steps": [
+              {
+                "goto": "/login"
+              },
+              {
+                "expect-visible": "#login",
+                "shot": true
+              }
+            ]
+          }
+        ]
+      },
+      "previous": null,
+      "duplicate": false
+    },
+    {
+      "rule": "L05",
+      "level": "error",
+      "data": {
+        "flows": [
+          {
+            "id": "login",
+            "desc": "Log in",
+            "criteria": [
+              "Login is visible"
+            ],
+            "route": "/login",
+            "steps": [
+              {
+                "goto": "/login"
+              },
+              {
+                "expect-visible": "#login",
+                "shot": true
+              }
+            ]
+          }
+        ]
+      },
+      "previous": null,
+      "duplicate": false
+    },
+    {
+      "rule": "L06",
+      "level": "warn",
+      "data": {
+        "flows": [
+          {
+            "id": "login",
+            "desc": "Log in",
+            "criteria": [
+              "Login is visible"
+            ],
+            "route": "/login",
+            "expect_api": [],
+            "steps": [
+              {
+                "goto": "/login"
+              },
+              {
+                "expect-visible": "#login",
+                "shot": true
+              }
+            ]
+          }
+        ]
+      },
+      "previous": null,
+      "duplicate": false
+    },
+    {
+      "rule": "L07",
+      "level": "error",
+      "data": {
+        "flows": [
+          {
+            "id": "login",
+            "desc": "Log in",
+            "criteria": [
+              "Login is visible"
+            ],
+            "route": "/login",
+            "expect_api": [
+              "GET /api/login 200"
+            ],
+            "steps": [
+              {
+                "expect-visible": " BODY "
+              }
+            ]
+          }
+        ]
+      },
+      "previous": null,
+      "duplicate": false
+    },
+    {
+      "rule": "L08",
+      "level": "error",
+      "data": {
+        "flows": [
+          {
+            "id": "login",
+            "desc": "Log in",
+            "criteria": [
+              "Login is visible"
+            ],
+            "route": "/login",
+            "expect_api": [
+              "GET /api/login 200"
+            ],
+            "steps": [
+              {
+                "screenshot": "first"
+              },
+              {
+                "expect-visible": "#login"
+              }
+            ]
+          }
+        ]
+      },
+      "previous": null,
+      "duplicate": false
+    },
+    {
+      "rule": "L09",
+      "level": "error",
+      "data": {
+        "flows": [
+          {
+            "id": "login",
+            "desc": "Log in",
+            "criteria": [
+              "Login is visible"
+            ],
+            "route": "/login",
+            "expect_api": [
+              "GET /api/login 200"
+            ],
+            "steps": [
+              {
+                "goto": "/login"
+              },
+              {
+                "expect-visible": "#login",
+                "shot": true
+              }
+            ]
+          }
+        ],
+        "login": [
+          {
+            "goto": "//external.invalid"
+          }
+        ]
+      },
+      "previous": null,
+      "duplicate": false
+    },
+    {
+      "rule": "L10",
+      "level": "error",
+      "data": {
+        "flows": [
+          {
+            "id": "login",
+            "desc": "Log in",
+            "criteria": [
+              "Login is visible"
+            ],
+            "route": "/login",
+            "expect_api": [
+              "GET /api/login 200"
+            ],
+            "steps": [
+              {
+                "goto": "/login"
+              },
+              {
+                "expect-visible": "#login",
+                "shot": true
+              }
+            ]
+          }
+        ],
+        "mask": [
+          " #APP "
+        ]
+      },
+      "previous": null,
+      "duplicate": false
+    },
+    {
+      "rule": "L11",
+      "level": "warn",
+      "data": {
+        "flows": [
+          {
+            "id": "login",
+            "desc": "Log in",
+            "criteria": [
+              "Login is visible"
+            ],
+            "route": "/login",
+            "expect_api": [
+              "GET /api/login 200"
+            ],
+            "steps": [
+              {
+                "goto": "/login"
+              },
+              {
+                "expect-visible": "#login",
+                "shot": true
+              }
+            ]
+          }
+        ],
+        "login": [
+          {
+            "fill": "#Password",
+            "value": "FIXTURE-DO-NOT-LOG"
+          }
+        ]
+      },
+      "previous": null,
+      "duplicate": false
+    },
+    {
+      "rule": "L12",
+      "level": "warn",
+      "data": {
+        "flows": [
+          {
+            "id": "login",
+            "desc": "Log in",
+            "criteria": [
+              "Login is visible"
+            ],
+            "route": "/login",
+            "expect_api": [
+              "GET /api/login 200"
+            ],
+            "steps": [
+              {
+                "goto": "/login"
+              },
+              {
+                "expect-visible": "#login",
+                "shot": true
+              }
+            ],
+            "skip": "Pending feature"
+          }
+        ]
+      },
+      "previous": null,
+      "duplicate": false
+    },
+    {
+      "rule": "L13",
+      "level": "warn",
+      "data": {
+        "flows": [
+          {
+            "id": "login",
+            "desc": "Log in",
+            "criteria": [
+              "Login is visible"
+            ],
+            "route": "/login",
+            "expect_api": [
+              "GET /api/login 200"
+            ],
+            "steps": [
+              {
+                "goto": "/login"
+              },
+              {
+                "expect-visible": "#login",
+                "shot": true
+              }
+            ],
+            "expect_route": "/app/login"
+          }
+        ]
+      },
+      "previous": null,
+      "duplicate": false
+    },
+    {
+      "rule": "L14",
+      "level": "warn",
+      "data": {
+        "flows": [
+          {
+            "id": "login",
+            "desc": "Log in",
+            "criteria": [
+              "Login is visible"
+            ],
+            "route": "/login",
+            "expect_api": [],
+            "steps": [
+              {
+                "goto": "/login"
+              },
+              {
+                "expect-visible": "#login",
+                "shot": true
+              }
+            ]
+          }
+        ]
+      },
+      "previous": {
+        "flows": [
+          {
+            "id": "login",
+            "desc": "Log in",
+            "criteria": [
+              "Login is visible"
+            ],
+            "route": "/login",
+            "expect_api": [
+              "GET /api/login 200"
+            ],
+            "steps": [
+              {
+                "goto": "/login"
+              },
+              {
+                "expect-visible": "#login",
+                "shot": true
+              }
+            ]
+          }
+        ]
+      },
+      "duplicate": false
+    }
+  ]
+}

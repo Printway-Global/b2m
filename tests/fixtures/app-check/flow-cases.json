@@ -1,0 +1,86 @@
+[
+  {
+    "name": "valid",
+    "path": "fixture.json",
+    "text": "{\"flows\": [{\"id\": \"login\", \"desc\": \"Log in\", \"criteria\": [\"Login is visible\"], \"route\": \"/login\", \"expect_api\": [\"GET /api/login 200\"], \"steps\": [{\"goto\": \"/login\"}, {\"expect-visible\": \"#login\", \"shot\": true}]}]}",
+    "ok": true
+  },
+  {
+    "name": "unknown flow key",
+    "path": "fixture.json",
+    "text": "{\"flows\": [{\"id\": \"login\", \"desc\": \"Log in\", \"criteria\": [\"Login is visible\"], \"route\": \"/login\", \"expect_api\": [\"GET /api/login 200\"], \"steps\": [{\"goto\": \"/login\"}, {\"expect-visible\": \"#login\", \"shot\": true}], \"unknown\": true}]}",
+    "ok": false
+  },
+  {
+    "name": "TODO",
+    "path": "fixture.json",
+    "text": "{\"flows\": [{\"id\": \"login\", \"desc\": \"TODO\", \"criteria\": [\"Login is visible\"], \"route\": \"/login\", \"expect_api\": [\"GET /api/login 200\"], \"steps\": [{\"goto\": \"/login\"}, {\"expect-visible\": \"#login\", \"shot\": true}]}]}",
+    "ok": false
+  },
+  {
+    "name": "wrong type",
+    "path": "fixture.json",
+    "text": "{\"flows\": [{\"id\": \"login\", \"desc\": \"Log in\", \"criteria\": [\"Login is visible\"], \"route\": \"/login\", \"expect_api\": [\"GET /api/login 200\"], \"steps\": [{\"fill\": \"#pass\", \"value\": 3}]}]}",
+    "ok": false
+  },
+  {
+    "name": "expectations",
+    "path": "fixture.json",
+    "text": "{\"flows\": [{\"id\": \"login\", \"desc\": \"Log in\", \"criteria\": [\"Login is visible\"], \"route\": \"/login\", \"expect_api\": [\"POST //localhost:8080/api/save 201\"], \"steps\": [{\"goto\": \"/login\"}, {\"expect-visible\": \"#login\", \"shot\": true}], \"expect_route\": \"/app/login/:key\"}]}",
+    "ok": true
+  },
+  {
+    "name": "id-like path",
+    "path": "fixture.json",
+    "text": "{\"flows\": [{\"id\": \"login\", \"desc\": \"Log in\", \"criteria\": [\"Login is visible\"], \"route\": \"/login\", \"expect_api\": [\"GET /api/login 200\"], \"steps\": [{\"goto\": \"/login\"}, {\"expect-visible\": \"#login\", \"shot\": true}], \"expect_route\": \"/app/123\"}]}",
+    "ok": false
+  },
+  {
+    "name": "empty flows",
+    "path": "fixture.json",
+    "text": "{\"flows\": []}",
+    "ok": false
+  },
+  {
+    "name": "duplicate flows",
+    "path": "fixture.json",
+    "text": "{\"flows\": [{\"id\": \"login\", \"desc\": \"Log in\", \"criteria\": [\"Login is visible\"], \"route\": \"/login\", \"expect_api\": [\"GET /api/login 200\"], \"steps\": [{\"goto\": \"/login\"}, {\"expect-visible\": \"#login\", \"shot\": true}]}, {\"id\": \"login\", \"desc\": \"Log in\", \"criteria\": [\"Login is visible\"], \"route\": \"/login\", \"expect_api\": [\"GET /api/login 200\"], \"steps\": [{\"goto\": \"/login\"}, {\"expect-visible\": \"#login\", \"shot\": true}]}]}",
+    "ok": false
+  },
+  {
+    "name": "totp",
+    "path": "fixture.json",
+    "text": "{\"env\": [\"KEY\"], \"flows\": [{\"id\": \"login\", \"desc\": \"Log in\", \"criteria\": [\"Login is visible\"], \"route\": \"/login\", \"expect_api\": [\"GET /api/login 200\"], \"steps\": [{\"fill\": \"#otp\", \"totp\": \"KEY\"}]}]}",
+    "ok": true
+  },
+  {
+    "name": "quoted colon and API",
+    "path": "fixture.yaml",
+    "text": "flows:\n  - id: login\n    desc: Login\n    criteria:\n      - \"FR-1: login is visible\"\n    expect_api: [\"GET /api/login 200\"]\n    steps:\n      - goto: \"/login\"\n",
+    "ok": true
+  },
+  {
+    "name": "extra indentation after dash",
+    "path": "fixture.yaml",
+    "text": "flows:\n  -  id: login\n     desc: Login\n     criteria:\n       - \"FR-1: login is visible\"\n     expect_api: [\"GET /api/login 200\"]\n     steps:\n       - goto: \"/login\"\n",
+    "ok": true
+  },
+  {
+    "name": "capitalized boolean is text",
+    "path": "fixture.yaml",
+    "text": "flows:\n  - id: login\n    desc: True\n    criteria:\n      - \"FR-1: login is visible\"\n    expect_api: [\"GET /api/login 200\"]\n    steps:\n      - goto: \"/login\"\n",
+    "ok": true
+  },
+  {
+    "name": "inline map unsupported",
+    "path": "fixture.yaml",
+    "text": "flows: [{id: login}]\n",
+    "ok": false
+  },
+  {
+    "name": "trailing inline comma",
+    "path": "fixture.yaml",
+    "text": "flows:\n  - id: login\n    desc: Login\n    criteria:\n      - \"FR-1: login is visible\"\n    expect_api: [\"GET /api/login 200\",]\n    steps:\n      - goto: \"/login\"\n",
+    "ok": false
+  }
+]

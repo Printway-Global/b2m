@@ -1,0 +1,385 @@
+[
+  {
+    "name": "repair BASE with missing ID",
+    "base": {
+      "flows.yaml": "flows:\n  - desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n"
+    },
+    "head": {
+      "flows.yaml": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n"
+    },
+    "notes": [
+      "base flow without valid id ignored"
+    ]
+  },
+  {
+    "name": "repair BASE with invalid ID",
+    "base": {
+      "flows.yaml": "flows:\n  - id: login?FIXTURE-DO-NOT-LOG\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n"
+    },
+    "head": {
+      "flows.yaml": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n"
+    },
+    "notes": [
+      "base flow without valid id ignored"
+    ]
+  },
+  {
+    "name": "repair BASE with malformed YAML",
+    "base": {
+      "flows.yaml": "flows:\n  malformed line\n"
+    },
+    "head": {
+      "flows.yaml": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n"
+    },
+    "notes": [
+      "base flow YAML unreadable; ignored"
+    ]
+  },
+  {
+    "name": "repair BASE with unsupported YAML",
+    "base": {
+      "flows.yaml": "1.5: unsupported YAML key\n"
+    },
+    "head": {
+      "flows.yaml": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n"
+    },
+    "notes": [
+      "base flow YAML unreadable; ignored"
+    ]
+  },
+  {
+    "name": "invalid reviewed identifier",
+    "base": {
+      "flows.yaml": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n"
+    },
+    "head": {
+      "flows.yaml": "flows:\n  - id: bad.id\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n"
+    },
+    "code": 2
+  },
+  {
+    "name": "repair sibling",
+    "base": {
+      "flows.yaml": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n      - expect-visible: '#welcome'\n  - desc: Incomplete\n"
+    },
+    "head": {
+      "flows.yaml": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n  - id: other\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n"
+    },
+    "notes": [
+      "base flow without valid id ignored"
+    ],
+    "rules": [
+      "L14"
+    ],
+    "l14": [
+      [
+        "login",
+        "Flow coverage changed or weakened"
+      ]
+    ]
+  },
+  {
+    "name": "base flow with duplicate id ignored",
+    "base": {
+      "flows.yaml": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n      - expect-visible: '#welcome'\n  - id: other\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n  - id: other\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n"
+    },
+    "head": {
+      "flows.yaml": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n"
+    },
+    "notes": [
+      "base flow with duplicate id ignored",
+      "base flow with duplicate id ignored"
+    ],
+    "rules": [
+      "L14"
+    ],
+    "l14": [
+      [
+        "login",
+        "Flow coverage changed or weakened"
+      ]
+    ]
+  },
+  {
+    "name": "base flow without concrete assertion ignored",
+    "base": {
+      "flows.yaml": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n      - expect-visible: '#welcome'\n  - id: other\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - goto: /login\n"
+    },
+    "head": {
+      "flows.yaml": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n"
+    },
+    "notes": [
+      "base flow without concrete assertion ignored"
+    ],
+    "rules": [
+      "L14"
+    ],
+    "l14": [
+      [
+        "login",
+        "Flow coverage changed or weakened"
+      ]
+    ]
+  },
+  {
+    "name": "base flow with invalid comparison fields ignored",
+    "base": {
+      "flows.yaml": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n      - expect-visible: '#welcome'\n  - id: other\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n"
+    },
+    "head": {
+      "flows.yaml": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n"
+    },
+    "notes": [
+      "base flow with invalid comparison fields ignored"
+    ],
+    "rules": [
+      "L14"
+    ],
+    "l14": [
+      [
+        "login",
+        "Flow coverage changed or weakened"
+      ]
+    ]
+  },
+  {
+    "name": "removed valid sibling",
+    "base": {
+      "flows.yaml": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n  - id: other\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n  - id: other\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n"
+    },
+    "head": {
+      "flows.yaml": "flows:\n  - id: search\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n"
+    },
+    "notes": [
+      "base flow with duplicate id ignored",
+      "base flow with duplicate id ignored"
+    ],
+    "rules": [
+      "L14"
+    ],
+    "l14": [
+      [
+        "login",
+        "Removed flow ID"
+      ]
+    ]
+  },
+  {
+    "name": "weaken API",
+    "base": {
+      "flows.yaml": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n  - desc: Incomplete\n"
+    },
+    "head": {
+      "flows.yaml": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: []\n    steps:\n      - expect-visible: '#login'\n"
+    },
+    "notes": [
+      "base flow without valid id ignored"
+    ],
+    "rules": [
+      "L06",
+      "L14"
+    ],
+    "l14": [
+      [
+        "login",
+        "Flow coverage changed or weakened"
+      ]
+    ]
+  },
+  {
+    "name": "weaken route",
+    "base": {
+      "flows.yaml": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n  - desc: Incomplete\n"
+    },
+    "head": {
+      "flows.yaml": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n"
+    },
+    "notes": [
+      "base flow without valid id ignored"
+    ],
+    "rules": [
+      "L04",
+      "L14"
+    ],
+    "l14": [
+      [
+        "login",
+        "Flow coverage changed or weakened"
+      ]
+    ]
+  },
+  {
+    "name": "weaken skip",
+    "base": {
+      "flows.yaml": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n  - desc: Incomplete\n"
+    },
+    "head": {
+      "flows.yaml": "flows:\n  - id: login\n    skip: postponed\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n"
+    },
+    "notes": [
+      "base flow without valid id ignored"
+    ],
+    "rules": [
+      "L12",
+      "L14"
+    ],
+    "l14": [
+      [
+        "login",
+        "Flow coverage changed or weakened"
+      ]
+    ]
+  },
+  {
+    "name": "only reviewed head strict",
+    "base": {
+      "other.yaml": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n"
+    },
+    "head": {
+      "flows.yaml": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n",
+      "other.yaml": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n  - id: invalid.id\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n"
+    },
+    "approved": [
+      "other.yaml"
+    ],
+    "code": 1,
+    "rules": [
+      "L02"
+    ],
+    "notes": [
+      "head flow without valid id ignored"
+    ]
+  },
+  {
+    "name": "approved comparison replaces BASE IDs",
+    "base": {
+      "other.yaml": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n"
+    },
+    "head": {
+      "flows.yaml": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n",
+      "other.yaml": "flows:\n  - id: archived\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n"
+    },
+    "approved": [
+      "other.yaml"
+    ]
+  },
+  {
+    "name": "unreadable approved comparison with colliding BASE",
+    "base": {
+      "other.yaml": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n"
+    },
+    "head": {
+      "flows.yaml": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n",
+      "other.yaml": "flows:\n  - id: search\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n"
+    },
+    "approved": [
+      "other.yaml"
+    ],
+    "unreadable": true,
+    "notes": [
+      "comparison flow blob unreadable; ignored"
+    ]
+  },
+  {
+    "name": "unreadable approved comparison without BASE",
+    "base": {},
+    "head": {
+      "flows.yaml": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n",
+      "other.yaml": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n\n"
+    },
+    "approved": [
+      "other.yaml"
+    ],
+    "unreadable": true,
+    "notes": [
+      "comparison flow blob unreadable; ignored"
+    ]
+  },
+  {
+    "name": "deleted BASE still effective",
+    "base": {
+      "other.yaml": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n"
+    },
+    "head": {
+      "flows.yaml": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n"
+    },
+    "approved": [
+      "flows.yaml"
+    ],
+    "changed": [
+      "other.yaml"
+    ],
+    "code": 1,
+    "rules": [
+      "L02"
+    ]
+  },
+  {
+    "name": "ignore unapproved HEAD outside PR",
+    "base": {
+      "other.yaml": "flows:\n  - id: other\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n"
+    },
+    "head": {
+      "flows.yaml": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n",
+      "other.yaml": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n"
+    }
+  },
+  {
+    "name": "ledger applies to HEAD outside PR",
+    "base": {
+      "other.yaml": "flows:\n  - id: other\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n"
+    },
+    "head": {
+      "flows.yaml": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n",
+      "other.yaml": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n"
+    },
+    "approved": [
+      "other.yaml"
+    ],
+    "code": 1,
+    "rules": [
+      "L02"
+    ]
+  },
+  {
+    "name": "skipped flow with early screenshot",
+    "base": {
+      "flows.yaml": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n"
+    },
+    "head": {
+      "flows.yaml": "flows:\n  - id: login\n    skip: postponed\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - screenshot: early\n      - expect-visible: '#login'\n"
+    },
+    "code": 1,
+    "rules": [
+      "L08",
+      "L12",
+      "L14"
+    ],
+    "l14": [
+      [
+        "login",
+        "Flow coverage changed or weakened"
+      ]
+    ]
+  },
+  {
+    "name": "skipped static flow",
+    "base": {
+      "flows.yaml": "flows:\n  - id: login\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: ['GET /login']\n    steps:\n      - expect-visible: '#login'\n"
+    },
+    "head": {
+      "flows.yaml": "flows:\n  - id: login\n    skip: postponed\n    desc: Login\n    criteria: [Login]\n    route: /login\n    expect_api: []\n    steps:\n      - expect-visible: '#login'\n"
+    },
+    "rules": [
+      "L06",
+      "L12",
+      "L14"
+    ],
+    "l14": [
+      [
+        "login",
+        "Flow coverage changed or weakened"
+      ]
+    ]
+  }
+]
