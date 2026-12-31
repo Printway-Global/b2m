@@ -14,6 +14,10 @@ if (!py) {
   console.error(NO_PYTHON);
   process.exit(2);
 }
+if (windows && !has("bun")) {
+  console.error("bun is required on Windows: the installed status line starts with it. Install it with: winget install -e --id Oven-sh.Bun --source winget");
+  process.exit(2);
+}
 const unittest = (...files: string[]) => [...py, "-m", "unittest", ...files.map((f) => `${fast}/${f}.py`)];
 const REFUSES = "app-check and app-gate do not run on Windows; test_systems.py checks that they refuse";
 const parts: Record<string, string[] | string> = {

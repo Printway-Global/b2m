@@ -101,6 +101,8 @@ class OldPython(unittest.TestCase):
                 if old and hasattr(tarfile, "data_filter"):
                     stack.enter_context(patch.object(tarfile, "data_filter"))
                     del tarfile.data_filter
+                    # An old Python extracts everything as it is; Python 3.14 would look for the filter just removed.
+                    stack.enter_context(patch.object(tarfile.TarFile, "extraction_filter", staticmethod(tarfile.fully_trusted_filter)))
                 dest, outside = Path(tmp) / "x", Path(tmp) / "outside"
                 outside.mkdir()
                 kh.extract(archive(*plain), dest)
@@ -725,7 +727,7 @@ def ts_cmd(script: str) -> list[str]:
     """Run a kit .ts script with bun, or with node (+ the bun shim for Bun.* APIs) when bun is absent."""
     if shutil.which("bun"):
         return ["bun", str(SCRIPTS / script)]
-    return ["node", "--no-warnings", "--import", str(SHIM), str(SCRIPTS / script)]
+    return ["node", "--no-warnings", "--import", SHIM.as_uri(), str(SCRIPTS / script)]      # a URL: node takes no C:\\ path here
 
 
 def sr(folder, cmd, *extra):

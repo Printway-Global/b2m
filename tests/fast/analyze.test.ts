@@ -11,7 +11,7 @@ import { fileURLToPath } from "url";
 const SCRIPT = join(dirname(fileURLToPath(import.meta.url)), "../../skills/brief-to-merge/scripts/analyze.ts");
 const INVENTORY = join(dirname(SCRIPT), "inventory.ts");
 const INVENTORY_CMD = process.versions.bun ? ["bun", INVENTORY] :
-  [process.execPath, "--import", join(dirname(fileURLToPath(import.meta.url)), "support/bun-shim-register.mjs"), INVENTORY];
+  [process.execPath, "--import", new URL("support/bun-shim-register.mjs", import.meta.url).href, INVENTORY]; // a URL: node takes no C:\ path here
 const SPEC_REVIEW = join(dirname(SCRIPT), "spec-review.py");
 const GATE_YML = join(dirname(fileURLToPath(import.meta.url)), "../fixtures/spec-gate/brief-to-merge.yml");
 const PAD = ("x".repeat(99) + "\n").repeat(170); // 17,000 bytes: keeps SRS/SPEC above the spec-gate size floors
