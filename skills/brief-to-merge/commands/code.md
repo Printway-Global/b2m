@@ -1,5 +1,4 @@
 ---
-name: b2m-code
 description: "Code a spec that passed the gate as small reviewed draft PRs (step 3)"
 argument-hint: "<folder>"
 disable-model-invocation: true

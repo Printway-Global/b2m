@@ -1,5 +1,4 @@
 ---
-name: b2m-verify
 description: "Verify a coded module against its SRS/SPEC (step 4)"
 argument-hint: "<folder>"
 disable-model-invocation: true

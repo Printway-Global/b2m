@@ -1,5 +1,4 @@
 ---
-name: b2m-update
 description: "Move this machine's b2m install to the newest release"
 disable-model-invocation: true
 ---

@@ -20,6 +20,8 @@ cổng rồi mới được viết code, và code về theo từng pull request 
 | `/b2m verify <thư mục>` | báo cáo so code với đặc tả |
 | `/b2m update` | chuyển bản cài bằng git sang bản phát hành mới nhất |
 
+Menu `/` của Claude Code liệt kê đúng các lệnh này với dấu hai chấm, ví dụ `/b2m:brief`.
+
 ## Chưa làm được
 
 - Chưa tự giao việc cho nhiều máy, chưa điều phối máy test, chưa tự gộp pull request. Luật đã viết sẵn; phần chạy bạn tự lo.
