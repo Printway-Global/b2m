@@ -14,6 +14,10 @@ if (!py) {
   console.error(NO_PYTHON);
   process.exit(2);
 }
+if (windows && !has("bun")) {
+  console.error("bun is required on Windows: the installed status line starts with it. Install it with: winget install -e --id Oven-sh.Bun --source winget");
+  process.exit(2);
+}
 const unittest = (...files: string[]) => [...py, "-m", "unittest", ...files.map((f) => `${fast}/${f}.py`)];
 const REFUSES = "app-check and app-gate do not run on Windows; test_systems.py checks that they refuse";
 const parts: Record<string, string[] | string> = {
@@ -26,7 +30,8 @@ const parts: Record<string, string[] | string> = {
   "app-gate": windows ? REFUSES : unittest("test_app_gate"),
   "app-check": windows ? REFUSES : ["node", "--test", `${fast}/app-check/app-check.test.ts`],
   // without bun the bun:test file runs under node with the shim of tests/fast/support
-  analyze: has("bun") ? ["bun", "test", `${fast}/analyze.test.ts`] : ["node", "--import", `./${fast}/support/bun-shim-register.mjs`, "--test", `${fast}/analyze.test.ts`],
+  // bun stops a test after 5 s by default, node does not: one test starts about ten processes, beside all the other parts
+  analyze: has("bun") ? ["bun", "test", "--timeout", "60000", `${fast}/analyze.test.ts`] : ["node", "--import", `./${fast}/support/bun-shim-register.mjs`, "--test", `${fast}/analyze.test.ts`],
 };
 // No test may write into the home folder of the person who runs it: the parts get an empty one. app-check only reads the real one, to find
 // Playwright and its Chromium.

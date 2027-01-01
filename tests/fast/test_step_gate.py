@@ -305,13 +305,14 @@ class StepGate(StepGateBase):
         self.ready()
         outside = Path(tempfile.mkdtemp())
         self.addCleanup(rmtree, outside)
-        (self.repo / "alias").symlink_to("docs/specs/m")                            # the folder itself, a parent, from outside
+        (self.repo / "alias").symlink_to(Path("docs/specs/m"))                      # the folder itself, a parent, from outside
         (self.repo / "d2").symlink_to("docs")
         (outside / "m").symlink_to(self.d)
         (outside / "root").symlink_to(self.repo)                                      # a link that is the repository folder
         for typed, says in (("alias", "alias is a symbolic link"), ("d2/specs/m", "d2 is a symbolic link"),
                             (str(outside / "m"), "through a symbolic link"), (str(outside / "root" / "docs/specs/m"), "through the symbolic link")):
             with self.subTest(typed):
+                self.assertTrue((self.repo / typed).is_dir())                         # a link that works, also on Windows (it follows no "/")
                 self.gate("start", typed, "--task", "BE-P1-001", rc=1, says=says)
         self.start("BE-P1-001")
         self.code()
@@ -360,7 +361,7 @@ class StepGate(StepGateBase):
 
     def test_the_config_is_checked_where_the_reader_finds_it_above_the_repository(self):
         self.ready()
-        top = Path(tempfile.mkdtemp())
+        top = Path(tempfile.mkdtemp()).resolve()          # the gate prints the real path, the temporary folder can be a short one (RUNNER~1)
         self.addCleanup(rmtree, top)
         old, self.repo = self.repo, top / "repo"
         os.rename(old, self.repo)

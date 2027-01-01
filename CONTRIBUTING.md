@@ -8,7 +8,7 @@ inclusion in this project is under the terms of that license, without additional
 copied from elsewhere.
 
 ## Run the tests
-You need git, Python 3.11 or newer and Node 22.18 or newer (the scripts themselves run on Python 3.9). `bun` is optional on macOS and Linux, and enough without Node on Windows. From the repository root:
+You need git, Python 3.11 or newer and Node 22.18 or newer (the scripts themselves run on Python 3.9). `bun` is optional on macOS and Linux. On Windows it is required, and enough without Node. From the repository root:
 ```sh
 sh tests/fast/run.sh          # macOS, Linux
 bun tests/fast/run.ts         # Windows (PowerShell)
