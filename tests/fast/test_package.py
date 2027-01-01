@@ -167,7 +167,7 @@ class SkillMd(unittest.TestCase):
         repeated = []
         for p in sorted((KIT / "commands").rglob("*.md")):
             head = p.read_text(encoding="utf-8").split("---\n", 2)[1]
-            names = [p.stem] + re.findall(r"(?m)^name:[ \t]*[\"']?([^\"'\n]*)", head)
+            names = [p.stem] + re.findall(r"(?m)^[\"']?name[\"']?[ \t]*:[ \t]*[\"']?([^\"'\n]*)", head)
             repeated += [f"{p.name}: {n}" for n in names if n.lower().startswith(plugin)]
         self.assertEqual(repeated, [], f"the menu already puts /{plugin}: before each command")
 
