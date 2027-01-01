@@ -154,14 +154,22 @@ class SkillMd(unittest.TestCase):
         plugin = json.loads((KIT / ".claude-plugin" / "plugin.json").read_text())["name"]
         self.assertEqual(plugin, "b2m")                              # the prefix the menu shows before each command
         self.assertEqual(subs, ["brief", "spec", "code", "verify", "update"])
-        self.assertEqual(sorted(p.name for p in (KIT / "commands").iterdir()), sorted(f"b2m-{s}.md" for s in subs))
+        self.assertEqual(sorted(p.name for p in (KIT / "commands").iterdir()), sorted(f"{s}.md" for s in subs))
         for s in subs:
-            head, body = (KIT / "commands" / f"b2m-{s}.md").read_text(encoding="utf-8").split("---\n", 2)[1:]
-            self.assertRegex(head, rf"(?m)^name: b2m-{s}$")         # without it only /b2m:b2m-<s> is recognised
+            head, body = (KIT / "commands" / f"{s}.md").read_text(encoding="utf-8").split("---\n", 2)[1:]
             self.assertRegex(head, r'(?m)^description: ".+"$')
             self.assertIn("disable-model-invocation: true", head)    # the model starts the skill itself, not these
             self.assertEqual(body, "Read `${CLAUDE_PLUGIN_ROOT}/SKILL.md` in full, then run its subcommand "
                                    f"`{s}` exactly as if the user had typed `/b2m {s}{'' if s == 'update' else ' $ARGUMENTS'}`.\n")
+
+    def test_no_menu_command_repeats_the_plugin_name(self):
+        plugin = json.loads((KIT / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))["name"]
+        repeated = []
+        for p in sorted((KIT / "commands").rglob("*.md")):
+            head = p.read_text(encoding="utf-8").split("---\n", 2)[1]
+            names = [p.stem] + re.findall(r"(?m)^[\"']?name[\"']?[ \t]*:[ \t]*[\"']?([^\"'\n]*)", head)
+            repeated += [f"{p.name}: {n}" for n in names if n.lower().startswith(plugin)]
+        self.assertEqual(repeated, [], f"the menu already puts /{plugin}: before each command")
 
     def test_small_work_continues_from_brief_to_spec_review(self):
         step = (KIT / "steps/0-brief.md").read_text(encoding="utf-8")

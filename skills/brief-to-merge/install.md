@@ -156,14 +156,14 @@ folder (on Windows the link is a junction, which needs no administrator rights).
 skill folder, it stops and prints the commands to move that copy aside and to go back; copy them before you close the window.
 
 ### From a zip file
-Save the zip in your Downloads folder. Its name must stay as it was, for example `b2m-0.2.3.zip`; for another version change the name in the block.
+Save the zip in your Downloads folder. Its name must stay as it was, for example `b2m-0.2.4.zip`; for another version change the name in the block.
 Safari may unpack it by itself and move the zip to the Trash: put the zip back into Downloads first.
 
 **Mac**
 ```bash
 (
   set -e
-  Z=~/Downloads/b2m-0.2.3.zip
+  Z=~/Downloads/b2m-0.2.4.zip
   R=~/.local/share/"$(basename "$Z" .zip)"
   L=~/.claude/skills/brief-to-merge
   if [ -e "$L" ] && [ ! -L "$L" ]; then
@@ -183,7 +183,7 @@ Safari may unpack it by itself and move the zip to the Trash: put the zip back i
 ```powershell
 & {
   $ErrorActionPreference = 'Stop'
-  $Z = "$HOME\Downloads\b2m-0.2.3.zip"
+  $Z = "$HOME\Downloads\b2m-0.2.4.zip"
   $R = "$HOME\.local\share\$((Get-Item $Z).BaseName)"
   $L = "$HOME\.claude\skills\brief-to-merge"
   $old = Get-Item $L -Force -ErrorAction SilentlyContinue

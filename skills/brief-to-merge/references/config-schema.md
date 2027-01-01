@@ -5,7 +5,7 @@ One file at the root of the project repo. Create it from the sample below, then 
 `DEFAULTS` table is the executable copy; change both together.
 
 ```yaml
-kit:      { version: "0.2.3", sha256: "<64 hex>", commit: "<40 hex of the tag>", draft: false }
+kit:      { version: "0.2.4", sha256: "<64 hex>", commit: "<40 hex of the tag>", draft: false }
 project:  { name: my-app, default_branch: main, output_language: en }
 docs:     { specs: docs/product, prd_srs: docs/product, decisions: docs/decisions, max_chars: 240000 }   # layout: references/repo-layout.md
 pr:       { max_lines: 800, mode: chain, max_slices: 4 }

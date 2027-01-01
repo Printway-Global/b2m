@@ -21,6 +21,8 @@ It is a process for building software (rules, templates and check scripts), not 
 | `/b2m verify <folder>` | a report comparing the code with the specification |
 | `/b2m update` | moves an install made with git to the newest release |
 
+The Claude Code `/` menu lists the same commands with a colon, for example `/b2m:brief`.
+
 ## What it does not do yet
 
 - It does not hand out jobs to several machines, run a pool of test machines or merge pull requests. The rules for that are written

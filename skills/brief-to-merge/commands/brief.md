@@ -1,5 +1,4 @@
 ---
-name: b2m-brief
 description: "Turn a note into BRIEF.md with its open questions for the owner, then stop (step 0)"
 argument-hint: "<note file or folder>"
 disable-model-invocation: true

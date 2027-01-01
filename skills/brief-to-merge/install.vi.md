@@ -156,14 +156,14 @@ Windows liên kết là junction, không cần quyền quản trị). Chạy l�
 cất bản đó và lệnh quay về; chép lại các lệnh đó trước khi đóng cửa sổ.
 
 ### Cài từ file zip
-Lưu file zip vào thư mục Downloads (Tải xuống). Giữ nguyên tên file, ví dụ `b2m-0.2.3.zip`; bản khác thì sửa tên trong khối.
+Lưu file zip vào thư mục Downloads (Tải xuống). Giữ nguyên tên file, ví dụ `b2m-0.2.4.zip`; bản khác thì sửa tên trong khối.
 Safari có thể tự giải nén và chuyển file zip vào Thùng rác: đưa file zip trở lại Downloads trước.
 
 **Mac**
 ```bash
 (
   set -e
-  Z=~/Downloads/b2m-0.2.3.zip
+  Z=~/Downloads/b2m-0.2.4.zip
   R=~/.local/share/"$(basename "$Z" .zip)"
   L=~/.claude/skills/brief-to-merge
   if [ -e "$L" ] && [ ! -L "$L" ]; then
@@ -183,7 +183,7 @@ Safari có thể tự giải nén và chuyển file zip vào Thùng rác: đưa 
 ```powershell
 & {
   $ErrorActionPreference = 'Stop'
-  $Z = "$HOME\Downloads\b2m-0.2.3.zip"
+  $Z = "$HOME\Downloads\b2m-0.2.4.zip"
   $R = "$HOME\.local\share\$((Get-Item $Z).BaseName)"
   $L = "$HOME\.claude\skills\brief-to-merge"
   $old = Get-Item $L -Force -ErrorAction SilentlyContinue

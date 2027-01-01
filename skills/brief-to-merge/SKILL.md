@@ -21,7 +21,7 @@ This file holds the core rules in one place. Step files hold the procedure; `ref
 | `/b2m verify <folder>` | step 4 | `VERIFY.md` + `FEEDBACK.md` written (always, even on failure) |
 | `/b2m update` | runs `bun scripts/run.ts kit-release.py update` from this skill folder and reports its output line verbatim; nothing else | the machine's install is at the newest release (a clone on a branch: the branch contains it), or the script refused and said why |
 
-In Claude Code each subcommand is also in the `/` menu as `/b2m-<subcommand>` (`commands/`); both forms do the same.
+In Claude Code each subcommand is also in the `/` menu, for example `/b2m:brief` (`commands/`); both forms do the same.
 
 Started by the agent itself (the user did not type `/b2m`): take the subcommand from the user's own words, say in one line which
 subcommand and folder you are running, and go on as if it had been typed, but stop where the request stops. Only a brief asked for:
